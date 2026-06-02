@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: dark --default, light;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  --color-primary: #8b5cf6;       /* Violet 500 */
+  --color-secondary: #ec4899;     /* Pink 500 */
+  --color-accent: #10b981;        /* Emerald 500 */
+  --color-base-100: #090e18;      /* Deep Space Dark */
+  --color-base-200: #0f172a;      /* Slate 900 */
+  --color-base-300: #1e293b;      /* Slate 800 */
+  --color-neutral: #111827;       /* Gray 900 */
+  --radius-selector: 1rem;
+  --radius-box: 1rem;
+  --radius-badge: 9999px;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  --color-primary: #7c3aed;       /* Violet 600 */
+  --color-secondary: #db2777;     /* Pink 600 */
+  --color-accent: #059669;        /* Emerald 600 */
+  --color-base-100: #ffffff;      /* Pure white */
+  --color-base-200: #f8fafc;      /* Slate 50 */
+  --color-base-300: #f1f5f9;      /* Slate 100 */
+  --color-neutral: #e2e8f0;       /* Slate 200 */
+  --radius-selector: 1rem;
+  --radius-box: 1rem;
+  --radius-badge: 9999px;
+}
+
+@theme {
+  --font-sans: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Custom Glow and Float animations */
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-float: float 3s ease-in-out infinite;
+  
+  @keyframes glow {
+    0% {
+      box-shadow: 0 0 5px rgba(139, 92, 246, 0.3), 0 0 10px rgba(139, 92, 246, 0.2);
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.7), 0 0 35px rgba(236, 72, 153, 0.4);
+    }
+  }
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* Custom Utilities and Scrollbars */
+@layer utilities {
+  .glass-card {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .text-glow-primary {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+  }
+  
+  .text-glow-secondary {
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+  }
+
+  .border-glow-primary:hover {
+    border-color: rgba(139, 92, 246, 0.8);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  }
+  
+  .border-glow-secondary:hover {
+    border-color: rgba(236, 72, 153, 0.8);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+  }
+}
+
+/* Base resets & Custom styles */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-base-100);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Customized scrollbar for visual consistency */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Reset root width from default vite template */
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-inline: none !important;
+  padding: 0 !important;
+  min-height: 100vh;
+}
